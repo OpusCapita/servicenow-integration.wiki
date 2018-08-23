@@ -30,6 +30,7 @@
 | customer |  string |  | true |  |
 | service |  string |  | true |  |
 | assignmentgroup |  string | group that will be mapped to servicenow assignmentgroup | true |  |
+| ciid |  string |  | false |  |
 
 ### Response code: 200
 
