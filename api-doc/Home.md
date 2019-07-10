@@ -1,14 +1,8 @@
 ## Functions
 
 <dl>
-<dt><a href="#up">up(data, config)</a> ⇒ <code>Promise</code></dt>
-<dd><p>Inserts test data into existing database structures.
-If all migrations were successul, this method will never be executed again.
-To identify which migrations have successfully been processed, a migration&#39;s filename is used.</p>
-</dd>
-<dt><a href="#down">down(data, config)</a> ⇒ <code>Promise</code></dt>
-<dd><p>Reverts all migrations for databse tables and data.
-If the migration process throws an error, this method is called in order to revert all changes made by the up() method.</p>
+<dt><a href="#init">init(db, config)</a> ⇒ <code>Promise</code></dt>
+<dd><p>Initializes all required database models using Sequelize.</p>
 </dd>
 <dt><a href="#up">up(data, config)</a> ⇒ <code>Promise</code></dt>
 <dd><p>Applies migrations for databse tables and data.
@@ -19,8 +13,14 @@ To identify which migrations have successfully been processed, a migration&#39;s
 <dd><p>Reverts all migrations for databse tables and data.
 If the migration process throws an error, this method is called in order to revert all changes made by the up() method.</p>
 </dd>
-<dt><a href="#init">init(db, config)</a> ⇒ <code>Promise</code></dt>
-<dd><p>Initializes all required database models using Sequelize.</p>
+<dt><a href="#up">up(data, config)</a> ⇒ <code>Promise</code></dt>
+<dd><p>Inserts test data into existing database structures.
+If all migrations were successul, this method will never be executed again.
+To identify which migrations have successfully been processed, a migration&#39;s filename is used.</p>
+</dd>
+<dt><a href="#down">down(data, config)</a> ⇒ <code>Promise</code></dt>
+<dd><p>Reverts all migrations for databse tables and data.
+If the migration process throws an error, this method is called in order to revert all changes made by the up() method.</p>
 </dd>
 <dt><a href="#init">init(app, db, config)</a> ⇒ <code>Promise</code></dt>
 <dd><p>Initializes all routes for RESTful access.</p>
@@ -30,36 +30,19 @@ If the migration process throws an error, this method is called in order to reve
 </dd>
 </dl>
 
-<a name="up"></a>
+<a name="init"></a>
 
-## up(data, config) ⇒ <code>Promise</code>
-Inserts test data into existing database structures.
-If all migrations were successul, this method will never be executed again.
-To identify which migrations have successfully been processed, a migration's filename is used.
+## init(db, config) ⇒ <code>Promise</code>
+Initializes all required database models using Sequelize.
 
 **Kind**: global function  
 **Returns**: <code>Promise</code> - [Promise](http://bluebirdjs.com/docs/api-reference.html)  
-**See**: [Applying data migrations](https://github.com/OpusCapitaBusinessNetwork/db-init#applying-data-migrations)  
+**See**: [Creating database models](https://github.com/OpusCapitaBusinessNetwork/db-init#creating-database-models)  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| data | <code>object</code> | [Sequelize](https://github.com/sequelize/sequelize) instance. |
-| config | <code>object</code> | A model property for database models and everything from [config.data](https://github.com/OpusCapitaBusinessNetwork/db-init) passed when running the db-initialization. |
-
-<a name="down"></a>
-
-## down(data, config) ⇒ <code>Promise</code>
-Reverts all migrations for databse tables and data.
-If the migration process throws an error, this method is called in order to revert all changes made by the up() method.
-
-**Kind**: global function  
-**Returns**: <code>Promise</code> - [Promise](http://bluebirdjs.com/docs/api-reference.html)  
-**See**: [Applying data migrations](https://github.com/OpusCapitaBusinessNetwork/db-init#applying-data-migrations)  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| data | <code>object</code> | [Sequelize](https://github.com/sequelize/sequelize) instance. |
-| config | <code>object</code> | A model property for database models and everything from [config.data](https://github.com/OpusCapitaBusinessNetwork/db-init) passed when running the db-initialization. |
+| db | <code>object</code> | [Sequelize](https://github.com/sequelize/sequelize) instance. |
+| config | <code>object</code> | Everything from [config.data](https://github.com/OpusCapitaBusinessNetwork/db-init) passed when running the db-initialization. |
 
 <a name="up"></a>
 
@@ -92,19 +75,36 @@ If the migration process throws an error, this method is called in order to reve
 | data | <code>object</code> | [Sequelize](https://github.com/sequelize/sequelize) instance. |
 | config | <code>object</code> | A model property for database models and everything from [config.data](https://github.com/OpusCapitaBusinessNetwork/db-init) passed when running the db-initialization. |
 
-<a name="init"></a>
+<a name="up"></a>
 
-## init(db, config) ⇒ <code>Promise</code>
-Initializes all required database models using Sequelize.
+## up(data, config) ⇒ <code>Promise</code>
+Inserts test data into existing database structures.
+If all migrations were successul, this method will never be executed again.
+To identify which migrations have successfully been processed, a migration's filename is used.
 
 **Kind**: global function  
 **Returns**: <code>Promise</code> - [Promise](http://bluebirdjs.com/docs/api-reference.html)  
-**See**: [Creating database models](https://github.com/OpusCapitaBusinessNetwork/db-init#creating-database-models)  
+**See**: [Applying data migrations](https://github.com/OpusCapitaBusinessNetwork/db-init#applying-data-migrations)  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| db | <code>object</code> | [Sequelize](https://github.com/sequelize/sequelize) instance. |
-| config | <code>object</code> | Everything from [config.data](https://github.com/OpusCapitaBusinessNetwork/db-init) passed when running the db-initialization. |
+| data | <code>object</code> | [Sequelize](https://github.com/sequelize/sequelize) instance. |
+| config | <code>object</code> | A model property for database models and everything from [config.data](https://github.com/OpusCapitaBusinessNetwork/db-init) passed when running the db-initialization. |
+
+<a name="down"></a>
+
+## down(data, config) ⇒ <code>Promise</code>
+Reverts all migrations for databse tables and data.
+If the migration process throws an error, this method is called in order to revert all changes made by the up() method.
+
+**Kind**: global function  
+**Returns**: <code>Promise</code> - [Promise](http://bluebirdjs.com/docs/api-reference.html)  
+**See**: [Applying data migrations](https://github.com/OpusCapitaBusinessNetwork/db-init#applying-data-migrations)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| data | <code>object</code> | [Sequelize](https://github.com/sequelize/sequelize) instance. |
+| config | <code>object</code> | A model property for database models and everything from [config.data](https://github.com/OpusCapitaBusinessNetwork/db-init) passed when running the db-initialization. |
 
 <a name="init"></a>
 
