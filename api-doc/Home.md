@@ -1,14 +1,14 @@
 ## Functions
 
 <dl>
-<dt><a href="#groupBy">groupBy(list, keyGetter)</a> ⇒ <code>Map</code></dt>
-<dd><p>Simple function to group listitems by the result of the keyGetter-method</p>
-</dd>
 <dt><a href="#init">init(app, db, config)</a> ⇒ <code>Promise</code></dt>
 <dd><p>Initializes all routes for RESTful access.</p>
 </dd>
+<dt><a href="#groupBy">groupBy(list, keyGetter)</a> ⇒ <code>Map</code></dt>
+<dd><p>Simple function to group listitems by the result of the keyGetter-method</p>
+</dd>
 <dt><a href="#up">up(data, config)</a> ⇒ <code>Promise</code></dt>
-<dd><p>Inserts test data into existing database structures.
+<dd><p>Applies migrations for databse tables and data.
 If all migrations were successul, this method will never be executed again.
 To identify which migrations have successfully been processed, a migration&#39;s filename is used.</p>
 </dd>
@@ -17,7 +17,7 @@ To identify which migrations have successfully been processed, a migration&#39;s
 If the migration process throws an error, this method is called in order to revert all changes made by the up() method.</p>
 </dd>
 <dt><a href="#up">up(data, config)</a> ⇒ <code>Promise</code></dt>
-<dd><p>Applies migrations for databse tables and data.
+<dd><p>Inserts test data into existing database structures.
 If all migrations were successul, this method will never be executed again.
 To identify which migrations have successfully been processed, a migration&#39;s filename is used.</p>
 </dd>
@@ -29,18 +29,6 @@ If the migration process throws an error, this method is called in order to reve
 <dd><p>Initializes all required database models using Sequelize.</p>
 </dd>
 </dl>
-
-<a name="groupBy"></a>
-
-## groupBy(list, keyGetter) ⇒ <code>Map</code>
-Simple function to group listitems by the result of the keyGetter-method
-
-**Kind**: global function  
-
-| Param |
-| --- |
-| list | 
-| keyGetter | 
 
 <a name="init"></a>
 
@@ -57,10 +45,22 @@ Initializes all routes for RESTful access.
 | db | <code>object</code> | If passed by the web server initialization, a [Sequelize](https://github.com/sequelize/sequelize) instance. |
 | config | <code>object</code> | Everything from [config.routes](https://github.com/OpusCapitaBusinessNetwork/web-init) passed when running the web server initialization. |
 
+<a name="groupBy"></a>
+
+## groupBy(list, keyGetter) ⇒ <code>Map</code>
+Simple function to group listitems by the result of the keyGetter-method
+
+**Kind**: global function  
+
+| Param |
+| --- |
+| list | 
+| keyGetter | 
+
 <a name="up"></a>
 
 ## up(data, config) ⇒ <code>Promise</code>
-Inserts test data into existing database structures.
+Applies migrations for databse tables and data.
 If all migrations were successul, this method will never be executed again.
 To identify which migrations have successfully been processed, a migration's filename is used.
 
@@ -91,7 +91,7 @@ If the migration process throws an error, this method is called in order to reve
 <a name="up"></a>
 
 ## up(data, config) ⇒ <code>Promise</code>
-Applies migrations for databse tables and data.
+Inserts test data into existing database structures.
 If all migrations were successul, this method will never be executed again.
 To identify which migrations have successfully been processed, a migration's filename is used.
 
